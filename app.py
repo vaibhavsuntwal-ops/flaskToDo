@@ -14,11 +14,13 @@ def currentDate():
 
 
 def currentTime():
+    currentDate()
     return datetime.now().strftime("%H:%M")
 
 
 @app.route("/")
 def index():
+    y=4
     connection = sqlite3.connect("todos.db")
     cursor = connection.cursor()
     cursor.execute("select * from todos")
@@ -28,6 +30,7 @@ def index():
 
 @app.route("/add/<todo>")
 def add(todo):
+    x=4
     connection = sqlite3.connect("todos.db")
     cursor = connection.cursor()
     cursor.execute(
@@ -39,6 +42,7 @@ def add(todo):
 
 @app.route("/check/<int:id>")
 def check(id):
+    currentTime()
     connection = sqlite3.connect("todos.db")
     cursor = connection.cursor()
     cursor.execute(f'update todos set status = "True" where id = {id}')
