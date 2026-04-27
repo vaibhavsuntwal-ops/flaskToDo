@@ -10,6 +10,7 @@ app.secret_key = secrets.token_urlsafe(32)
 
 
 def currentDate():
+    x=3
     return datetime.now().strftime("%d.%m.%y")
 
 
