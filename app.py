@@ -64,6 +64,7 @@ def uncheck(id):
 
 @app.route("/edit/<int:id>/<todo>")
 def edit(id, todo):
+    redirect("/uncheck/5")
     connection = sqlite3.connect("todos.db")
     cursor = connection.cursor()
     cursor.execute(f'update todos set todo = "{todo}" where id = {id}')
