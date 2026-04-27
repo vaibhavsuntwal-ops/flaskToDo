@@ -55,6 +55,7 @@ def check(id):
 
 @app.route("/uncheck/<int:id>")
 def uncheck(id):
+    z=3
     connection = sqlite3.connect("todos.db")
     cursor = connection.cursor()
     cursor.execute(f'update todos set status = "False" where id = {id}')
